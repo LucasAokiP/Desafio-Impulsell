@@ -4,6 +4,8 @@ Este repositório contém a minha solução para o desafio técnico de Desenvolv
 
 A solução foi dividida em duas partes simples e funcionais: uma API em Node.js (com persistência em memória) e uma interface reativa construída com React e Vite.
 
+![Tela principal do Mini CRM de Leads](frontend/assets/image.png)
+
 ## 🚀 Tecnologias Utilizadas
 
 **Frontend:**
@@ -33,3 +35,37 @@ cd backend
 npm install
 node index.js
 ```
+
+A API fica disponível em `http://localhost:3001`.
+
+### 2. Rodando o Frontend (Interface)
+
+Com a API rodando, abra outro terminal na raiz do projeto:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Acesse `http://localhost:5173` no navegador.
+
+### 3. Rodando os Testes
+
+```bash
+cd backend
+npm test
+```
+
+Os testes verificam a rota de registro de contato: a atualização do lead e o erro 404 para um lead inexistente.
+
+---
+
+## 🔌 Rotas da API
+
+| Método | Rota                 | Descrição                                                   |
+| ------ | -------------------- | ----------------------------------------------------------- |
+| GET    | `/leads`             | Lista todos os leads                                        |
+| PATCH  | `/leads/:id/contact` | Marca o lead como contatado e registra a data e a hora      |
+
+> Os dados são fictícios e ficam em memória: ao reiniciar a API, as alterações são perdidas.
